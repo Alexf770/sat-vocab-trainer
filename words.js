@@ -1914,25 +1914,6 @@ const words = [
         correctAnswers: 0
     },
 
-        {
-        word: "abate",
-        definition: "To become less intense or severe",
-        sentence: "The storm finally began to ________, allowing rescue teams to reach the affected areas.",
-
-        synonyms: [
-            "subside",
-            "diminish",
-            "decrease",
-            "ease",
-            "lessen"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
     {
         word: "abrupt",
         definition: "Sudden and unexpected; lacking smoothness",
@@ -2162,25 +2143,6 @@ const words = [
     },
 
     {
-        word: "adhere",
-        definition: "To stick firmly to or follow faithfully",
-        sentence: "Employees are expected to ________ to the company's safety regulations at all times.",
-
-        synonyms: [
-            "follow",
-            "obey",
-            "comply",
-            "observe",
-            "stick"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
         word: "adjust",
         definition: "To change slightly in order to improve or fit new conditions",
         sentence: "The photographer had to ________ the camera settings as the lighting changed.",
@@ -2314,25 +2276,6 @@ const words = [
     },
 
     {
-        word: "allude",
-        definition: "To refer to something indirectly",
-        sentence: "The author seemed to ________ to historical events without mentioning them by name.",
-
-        synonyms: [
-            "refer",
-            "hint",
-            "suggest",
-            "imply",
-            "mention"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
         word: "ambiguity",
         definition: "The quality of having more than one possible meaning",
         sentence: "The contract's ________ led to disagreements between the two companies.",
@@ -2343,25 +2286,6 @@ const words = [
             "obscurity",
             "equivocation",
             "indefiniteness"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
-        word: "ambivalence",
-        definition: "Having mixed or conflicting feelings about something",
-        sentence: "She felt ________ about accepting the job because it required moving far from home.",
-
-        synonyms: [
-            "uncertainty",
-            "indecision",
-            "hesitation",
-            "conflict",
-            "doubt"
         ],
 
         status: "notAttempted",
@@ -2770,25 +2694,6 @@ const words = [
     },
 
     {
-        word: "eloquent",
-        definition: "Persuasive and expressive in speaking or writing",
-        sentence: "The lawyer delivered an ________ argument that convinced the jury.",
-
-        synonyms: [
-            "articulate",
-            "expressive",
-            "persuasive",
-            "fluent",
-            "well-spoken"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
         word: "encompass",
         definition: "To include or cover a wide range of things",
         sentence: "The course will ________ topics ranging from cybersecurity to artificial intelligence.",
@@ -2799,25 +2704,6 @@ const words = [
             "embrace",
             "cover",
             "incorporate"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
-        word: "evoke",
-        definition: "To bring a feeling, memory, or image into the mind",
-        sentence: "The old photograph seemed to ________ memories of her childhood.",
-
-        synonyms: [
-            "elicit",
-            "awaken",
-            "prompt",
-            "summon",
-            "recall"
         ],
 
         status: "notAttempted",
@@ -2978,25 +2864,6 @@ const words = [
         correctAnswers: 0
     },
 
-        {
-        word: "implicit",
-        definition: "Suggested or understood without being directly stated",
-        sentence: "Although the professor never said it outright, there was an ________ expectation that students would complete the reading before class.",
-
-        synonyms: [
-            "implied",
-            "unstated",
-            "indirect",
-            "inferred",
-            "understood"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
     {
         word: "incite",
         definition: "To encourage or provoke someone to take action, especially something violent or unlawful",
@@ -3008,25 +2875,6 @@ const words = [
             "stir",
             "prompt",
             "encourage"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
-        word: "indifference",
-        definition: "A lack of interest, concern, or sympathy",
-        sentence: "The manager's ________ toward employee complaints lowered morale throughout the company.",
-
-        synonyms: [
-            "apathy",
-            "unconcern",
-            "disinterest",
-            "detachment",
-            "insensitivity"
         ],
 
         status: "notAttempted",
@@ -3416,25 +3264,6 @@ const words = [
     },
 
     {
-        word: "novel",
-        definition: "New, original, or unlike anything seen before",
-        sentence: "The researchers proposed a ________ solution to the environmental problem.",
-
-        synonyms: [
-            "original",
-            "innovative",
-            "fresh",
-            "unique",
-            "unprecedented"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
         word: "obligate",
         definition: "To require someone to do something by duty or law",
         sentence: "The contract will ________ both parties to fulfill their responsibilities.",
@@ -3454,25 +3283,6 @@ const words = [
     },
 
     {
-        word: "obscure",
-        definition: "Not well known or difficult to understand",
-        sentence: "The professor referenced an ________ historical document that few students had encountered.",
-
-        synonyms: [
-            "unclear",
-            "hidden",
-            "unknown",
-            "vague",
-            "cryptic"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
         word: "observant",
         definition: "Quick to notice or perceive details",
         sentence: "An ________ detective noticed clues that everyone else had overlooked.",
@@ -3483,25 +3293,6 @@ const words = [
             "alert",
             "watchful",
             "aware"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
-        word: "obsolete",
-        definition: "No longer useful because something newer has replaced it",
-        sentence: "Many businesses have replaced ________ technology with cloud-based systems.",
-
-        synonyms: [
-            "outdated",
-            "outmoded",
-            "antiquated",
-            "old-fashioned",
-            "superseded"
         ],
 
         status: "notAttempted",
@@ -3986,25 +3777,6 @@ const words = [
     },
 
     {
-        word: "refute",
-        definition: "To prove that a statement or argument is false",
-        sentence: "The scientist presented new evidence to ________ the widely accepted theory.",
-
-        synonyms: [
-            "disprove",
-            "debunk",
-            "contradict",
-            "invalidate",
-            "rebut"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
         word: "relocate",
         definition: "To move to a different place",
         sentence: "The company decided to ________ its headquarters to a larger city.",
@@ -4091,25 +3863,6 @@ const words = [
             "rebuild",
             "revive",
             "recover"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
-        word: "retain",
-        definition: "To continue to keep or possess something",
-        sentence: "Reviewing notes regularly helps students ________ information for a longer time.",
-
-        synonyms: [
-            "keep",
-            "maintain",
-            "preserve",
-            "hold",
-            "remember"
         ],
 
         status: "notAttempted",
@@ -4262,25 +4015,6 @@ const words = [
             "striking",
             "blatant",
             "pronounced"
-        ],
-
-        status: "notAttempted",
-
-        attempts: 0,
-        correctAnswers: 0
-    },
-
-    {
-        word: "subtle",
-        definition: "Not obvious; requiring careful thought or attention to notice",
-        sentence: "The author used ________ hints to foreshadow the novel's ending.",
-
-        synonyms: [
-            "delicate",
-            "slight",
-            "faint",
-            "nuanced",
-            "indirect"
         ],
 
         status: "notAttempted",

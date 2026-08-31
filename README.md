@@ -2,6 +2,8 @@
 
 An interactive web application that helps students practice SAT vocabulary through timed exercises, progress tracking, and review sessions.
 
+![Main Interface](images/Main_Interface.png)
+
 ## Why I built this project
 
 While studying for the SAT, I found that memorizing long vocabulary lists was repetitive, boring, and ineffective. I wanted a way to actively practice words and track the vocabulary I still needed to review. Since I had been learning web development, I decided to build my own study tool.
@@ -11,22 +13,37 @@ This project combines two of my interests: SAT preparation and programming. Buil
 ## Features
 
 - Timed practice sessions with a 15-second countdown  
-- 100+ SAT vocabulary words with definitions and example sentences
+- 200+ SAT vocabulary words with definitions and example sentences
 - Instant feedback on answers  
 - Recognition of close answers through synonyms  
+- Adaptive word selection that prioritizes words needing additional practice
 - Score tracking (correct, still learning, not attempted)  
+- Vocabulary mastery tracking based on accuracy
+- Current answer streak tracking
+- Average and fastest answer time tracking
+- Progress percentage and mastery progress bar
 - Review mode for words marked as “still learning”  
+- Dictionary search with word definitions, sentences, status, attempts, and accuracy
 - Randomized word order using a shuffle algorithm  
 - Keyboard support (press Enter to submit)  
-- Progress saved using local storage  
+- Progress saved using local storage
+- Dark mode
+- Responsive design for desktop, tablet, and mobile devices
+- Instructions/help popup for new users  
 
 ## Screenshots
 
-### Main Interface
-![Main Interface](images/screenshot1.jpg)
+### Dark Mode
+![Dark Mode](images/Dark_Mode.png)
 
-### Review Mode
-![Review Mode](images/review-mode.jpg)
+### Dictionary Search
+![Dictionary Search](images/Dictionary.png)
+
+### Instructions
+![Instructions](images/Instructions.png)
+
+### Responsive Design
+![Mobile View](images/Responsive_Design.png)
 
 ## Technologies Used
 
@@ -44,15 +61,16 @@ This project combines two of my interests: SAT preparation and programming. Buil
 - Timers with `setInterval()`  
 - Array methods (`filter()`, `find()`, `includes()`)  
 - Fisher–Yates shuffle algorithm  
-- Data persistence using local storage  
+- Conditional logic
+- Data persistence using local storage 
+- Responsive CSS and media queries 
 
 ## Future Improvements
 
 - Expand the vocabulary database  
-- Add spaced repetition review sessions  
-- Include accuracy statistics and progress charts  
-- Add difficulty levels  
-- Implement dark mode  
+- Add spaced repetition scheduling based on long-term performance    
+- Add progress charts and more detailed statistics
+- Add difficulty levels    
 - Allow users to create custom vocabulary lists  
 
 ## How to Run

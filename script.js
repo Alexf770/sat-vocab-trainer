@@ -36,6 +36,10 @@ const progressBar =
 const masteredDisplay =
     document.getElementById("masteredCount");
 
+// Dark mode
+const darkModeButton =
+    document.getElementById("darkModeButton");
+
 // DOM elements for the vocabulary card
 const definition = document.getElementById("definition");
 const sentence = document.getElementById("sentence");
@@ -59,6 +63,183 @@ function shuffleWords() {
         [words[i], words[randomIndex]] =
             [words[randomIndex], words[i]];
     }
+}
+
+// Dictionary search
+function searchDictionary() {
+
+    const searchTerm =
+        document.getElementById("dictionarySearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const dictionaryResults =
+        document.getElementById("dictionaryResults");
+
+    if (searchTerm === "") {
+        dictionaryResults.innerHTML = "";
+        return;
+    }
+
+    const results =
+        words.filter(function(word) {
+
+            return word.word
+                .toLowerCase()
+                .includes(searchTerm);
+        })
+        .slice(0, 20);
+
+    displayDictionaryResults(results);
+}
+
+document.getElementById("dictionarySearch")
+.addEventListener("input", searchDictionary);
+
+// Dictionary Results
+function displayDictionaryResults(results) {
+
+    const dictionaryResults =
+        document.getElementById("dictionaryResults");
+
+    dictionaryResults.innerHTML = "";
+
+    if (results.length === 0) {
+        dictionaryResults.innerHTML =
+            "<p>No words found.</p>";
+        return;
+    }
+
+    for (let word of results) {
+
+        let accuracy = 0;
+
+        if (word.attempts > 0) {
+            accuracy =
+                Math.round(
+                    (word.correctAnswers / word.attempts) * 100
+                );
+        }
+
+        let statusText = word.status;
+
+        if (word.status === "notAttempted") {
+            statusText = "Not Attempted";
+        }
+
+        else if (word.status === "learning") {
+            statusText = "Still Learning";
+        }
+
+        else if (word.status === "correct") {
+            statusText = "Correct";
+        }
+
+        dictionaryResults.innerHTML += `
+            <div class="dictionary-card">
+
+                <h4>${word.word}</h4>
+
+                <p>
+                    <strong>Definition:</strong>
+                    ${word.definition}
+                </p>
+
+                <p>
+                    <strong>Sentence:</strong>
+                    ${word.sentence}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    ${statusText}
+                </p>
+
+                <p>
+                    <strong>Attempts:</strong>
+                    ${word.attempts}
+                </p>
+
+                <p>
+                    <strong>Accuracy:</strong>
+                    ${accuracy}%
+                </p>
+
+            </div>
+        `;
+    }
+}
+
+// Word priority function
+function getNextWordIndex() {
+
+    let learningWords = [];
+    let newWords = [];
+    let correctWords = [];
+
+    for (let i = 0; i < words.length; i++) {
+
+        if (words[i].status === "learning") {
+            learningWords.push(i);
+        }
+
+        else if (words[i].status === "notAttempted") {
+            newWords.push(i);
+        }
+
+        else {
+            correctWords.push(i);
+        }
+    }
+
+    // 60% chance: review a learning word
+    // 30% chance: introduce a new word
+    // 10% chance: review a correct word
+
+    const randomNumber = Math.random();
+
+    if (randomNumber < 0.60 && learningWords.length > 0) {
+
+        return learningWords[
+            Math.floor(
+                Math.random() * learningWords.length
+            )
+        ];
+    }
+
+    if (randomNumber < 0.90 && newWords.length > 0) {
+
+        return newWords[
+            Math.floor(
+                Math.random() * newWords.length
+            )
+        ];
+    }
+
+    if (correctWords.length > 0) {
+
+        return correctWords[
+            Math.floor(
+                Math.random() * correctWords.length
+            )
+        ];
+    }
+
+    if (learningWords.length > 0) {
+
+        return learningWords[
+            Math.floor(
+                Math.random() * learningWords.length
+            )
+        ];
+    }
+
+    return newWords[
+        Math.floor(
+            Math.random() * newWords.length
+        )
+    ];
 }
 
 
@@ -473,13 +654,7 @@ document.getElementById("nextButton")
 .addEventListener("click", function() {
 
     submitted = false;
-
-    currentIndex++;
-
-    if (currentIndex >= words.length) {
-        currentIndex = 0;
-    }
-
+    currentIndex = getNextWordIndex();
     loadWord();
 
 });
@@ -513,6 +688,71 @@ answerInput.addEventListener(
         }
     }
 );
+
+// Dark mode
+darkModeButton.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        darkModeButton.textContent = "☀️";
+
+        localStorage.setItem(
+            "darkMode",
+            "enabled"
+        );
+
+    } else {
+
+        darkModeButton.textContent = "🌙";
+
+        localStorage.setItem(
+            "darkMode",
+            "disabled"
+        );
+    }
+});
+
+// Load saved dark mode preference
+if (localStorage.getItem("darkMode") === "enabled") {
+
+    document.body.classList.add("dark-mode");
+
+    darkModeButton.textContent = "☀️";
+}
+
+// Instructions Popup
+const instructionsButton =
+    document.getElementById("instructionsButton");
+
+const instructionsModal =
+    document.getElementById("instructionsModal");
+
+const closeInstructions =
+    document.getElementById("closeInstructions");
+
+
+instructionsButton.addEventListener("click", function() {
+
+    instructionsModal.style.display = "flex";
+
+});
+
+
+closeInstructions.addEventListener("click", function() {
+
+    instructionsModal.style.display = "none";
+
+});
+
+
+instructionsModal.addEventListener("click", function(event) {
+
+    if (event.target === instructionsModal) {
+        instructionsModal.style.display = "none";
+    }
+});
 
 // Initialize the SAT vocabulary trainer
 shuffleWords();

@@ -6,6 +6,92 @@ body {
     text-align: center;
 }
 
+/* Dark Mode */
+#darkModeButton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 1px solid #d1d5db;
+    background-color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+body.dark-mode {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+body.dark-mode #title {
+    color: #60a5fa;
+}
+
+body.dark-mode h2 {
+    color: #f9fafb;
+}
+
+body.dark-mode #definition,
+body.dark-mode #sentence {
+    color: #d1d5db;
+}
+
+body.dark-mode .card,
+body.dark-mode .scoreTracker,
+body.dark-mode .dictionary {
+    background-color: #1f2937;
+    border-color: #374151;
+    box-shadow: 0 4px 15px #000000;
+}
+
+body.dark-mode .dictionary-card,
+body.dark-mode .review-card {
+    background-color: #374151;
+    border-color: #4b5563;
+}
+
+body.dark-mode #answerInput,
+body.dark-mode #dictionarySearch {
+    background-color: #1f2937;
+    color: #f9fafb;
+    border-color: #4b5563;
+}
+
+body.dark-mode #answerInput::placeholder,
+body.dark-mode #dictionarySearch::placeholder {
+    color: #9ca3af;
+}
+
+body.dark-mode button {
+    background-color: #374151;
+    color: #f9fafb;
+}
+
+body.dark-mode .score-grid span {
+    color: #60a5fa;
+}
+
+body.dark-mode #darkModeButton {
+    background-color: #1f2937;
+    border-color: #4b5563;
+}
+
+body.dark-mode .progress-container {
+    background-color: #374151;
+}
+
+#darkModeButton:hover {
+    transform: scale(1.1);
+}
+
 #title {
     color: darkblue;
     font-size: 40px;
@@ -23,6 +109,58 @@ h2 {
 
 #sentence {
     color: #4b5563;
+}
+
+/* Dictionary Section */
+
+.dictionary {
+    width: 80%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.dictionary h3 {
+    margin-bottom: 15px;
+}
+
+#dictionarySearch {
+    width: 80%;
+    max-width: 500px;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#dictionarySearch:focus {
+    outline: none;
+    border-color: #555;
+}
+
+#dictionaryResults {
+    margin-top: 20px;
+}
+
+.dictionary-card {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.dictionary-card h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.dictionary-card p {
+    margin: 8px 0;
 }
 
 .card {
@@ -132,4 +270,275 @@ button:hover {
 .score-grid span {
     font-weight: bold;
     color: darkblue;
+}
+
+/* Instructions Popup */
+
+#instructionsModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.instructions-content {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background-color: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-sizing: border-box;
+    text-align: left;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.instructions-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+
+    color: darkblue;
+    text-align: center;
+}
+
+.instructions-content p {
+    line-height: 1.6;
+    color: #4b5563;
+}
+
+.instructions-content ol {
+    padding-left: 25px;
+}
+
+.instructions-content li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+#closeInstructions {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 35px;
+    height: 35px;
+
+    padding: 0;
+    margin: 0;
+
+    border-radius: 50%;
+    border: none;
+
+    background-color: #f3f4f6;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#closeInstructions:hover {
+    transform: scale(1.1);
+}
+
+/* Instructions Button */
+
+#instructionsButton {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 1px solid #d1d5db;
+    background-color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    z-index: 999;
+}
+
+#instructionsButton:hover {
+    transform: scale(1.1);
+}
+
+
+/* Mobile Instructions Button */
+
+@media (max-width: 600px) {
+
+    #instructionsButton {
+        width: 38px;
+        height: 38px;
+        top: 10px;
+        left: 10px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Instructions Popup - Dark Mode */
+
+body.dark-mode #instructionsModal {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .instructions-content {
+    background-color: #1f2937;
+    color: #f9fafb;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .instructions-content h2 {
+    color: #60a5fa;
+}
+
+body.dark-mode .instructions-content p {
+    color: #d1d5db;
+}
+
+body.dark-mode .instructions-content li {
+    color: #f9fafb;
+}
+
+body.dark-mode #closeInstructions {
+    background-color: #374151;
+    color: #f9fafb;
+}
+
+/* Tablet Responsive Design */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    body {
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    #title {
+        font-size: 36px;
+    }
+
+    .scoreTracker {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dictionary {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #answerInput {
+        width: 80%;
+    }
+
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    body {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    #title {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    .scoreTracker {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .score-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .score-grid p {
+        font-size: 0.9rem;
+    }
+
+    .card {
+        padding: 20px 15px;
+    }
+
+    #answerInput {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .dictionary {
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    #dictionarySearch {
+        width: 100%;
+    }
+
+    .dictionary-card {
+        padding: 15px;
+    }
+
+    .dictionary-card h4 {
+        font-size: 18px;
+    }
+
+    #definition,
+    #sentence {
+        font-size: 1rem;
+    }
+
+}
+
+/* Mobile Responsive Dark Button */
+@media (max-width: 600px) {
+
+    #darkModeButton {
+        width: 38px;
+        height: 38px;
+
+        top: 10px;
+        right: 10px;
+
+        font-size: 1.1rem;
+    }
+
+    #title {
+        font-size: 32px;
+        padding-right: 35px;
+    }
 }

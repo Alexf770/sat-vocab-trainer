@@ -10,6 +10,16 @@
 
 <body>
 
+    <!-- Instructions -->
+    <button id="instructionsButton" aria-label="How to use">
+        ❓
+    </button>
+
+    <!-- Dark Mode Toggle -->
+    <button id="darkModeButton" aria-label="Toggle dark mode">
+        🌙
+    </button>
+
     <!-- Title of the Website --> 
     <h1 id="title">SAT Vocab Trainer</h1>
 
@@ -61,6 +71,18 @@
 
     </div>
 
+    <!-- Dictionary Section -->
+     <div class="dictionary">
+        <h3>Search Dictionary</h3>
+        <input
+        type="text"
+        id="dictionarySearch"
+        placeholder="Search a word"
+        >
+
+        <div id="dictionaryResults"></div>
+     </div>
+
     <!-- Card Section -->
     <div class="card">
 
@@ -108,6 +130,35 @@
 
         <!-- Review words display -->
         <div id="reviewArea"></div>
+    </div>
+
+    <!-- Instructions Popup -->
+    <div id="instructionsModal">
+        <div class="instructions-content">
+
+            <button id="closeInstructions" aria-label="Close instructions">
+                ✕
+            </button>
+
+            <h2>How to Use SAT Vocab Trainer</h2>
+
+            <p>
+                Read the definition and example sentence, then type the
+                SAT vocabulary word that best completes the sentence.
+            </p>
+
+            <ol>
+                <li>You have 15 seconds to answer each word.</li>
+                <li>Click <strong>Submit</strong> or press <strong>Enter</strong>.</li>
+                <li>Correct answers increase your current streak.</li>
+                <li>Words you struggle with are prioritized for additional practice.</li>
+                <li>Use <strong>Review</strong> to see words you are still learning.</li>
+                <li>Use the <strong>Dictionary</strong> to search your vocabulary.</li>
+                <li>Use <strong>Shuffle Words</strong> to randomize your practice.</li>
+                <li>Your progress is automatically saved.</li>
+            </ol>
+            
+        </div>
     </div>
    
     <script src="words.js"></script>
