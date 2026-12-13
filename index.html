@@ -71,6 +71,29 @@
 
     </div>
 
+<!-- Progress Backup Section -->
+<div class="backup-section">
+    <h3>Progress Backup</h3>
+    <p>Save your progress or restore a previous backup.</p>
+
+    <button id="exportButton">
+        Export Progress
+    </button>
+
+    <button id="importButton">
+        Import Progress
+    </button>
+
+    <input
+        type="file"
+        id="importFile"
+        accept=".json,application/json"
+        hidden
+    >
+
+    <p id="backupMessage" role="status" aria-live="polite"></p>
+</div>
+
     <!-- Dictionary Section -->
      <div class="dictionary">
         <h3>Search Dictionary</h3>

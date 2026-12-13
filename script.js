@@ -49,6 +49,18 @@ const answerInput = document.getElementById("answerInput");
 const reviewArea =
     document.getElementById("reviewArea");
 
+// Progress Backup elements
+const exportButton =
+    document.getElementById("exportButton");
+
+const importButton =
+    document.getElementById("importButton");
+
+const importFile =
+    document.getElementById("importFile");
+
+const backupMessage =
+    document.getElementById("backupMessage");
 
 // Randomize the order of vocabulary words
 function shuffleWords() {
@@ -313,18 +325,24 @@ function getAccuracy(word) {
 // Calculate average answer
 function getAverageTime() {
 
-    if (answerTimes.length === 0) {
+    const validTimes = answerTimes.filter(
+        time =>
+            typeof time === "number" &&
+            Number.isFinite(time) &&
+            time >= 0
+    );
+
+    if (validTimes.length === 0) {
         return 0;
     }
 
-    const totalTime =
-        answerTimes.reduce(
-            (sum, time) => sum + time,
-            0
-        );
-    
+    const totalTime = validTimes.reduce(
+        (sum, time) => sum + time,
+        0
+    );
+
     return Math.round(
-        totalTime / answerTimes.length
+        totalTime / validTimes.length
     );
 }
 
@@ -348,11 +366,18 @@ function getProgressPercentage() {
 // Find the fastest answer time
 function getFastestTime() {
 
-    if (answerTimes.length === 0) {
+    const validTimes = answerTimes.filter(
+        time =>
+            typeof time === "number" &&
+            Number.isFinite(time) &&
+            time >= 0
+    );
+
+    if (validTimes.length === 0) {
         return 0;
     }
 
-    return Math.min(...answerTimes);
+    return Math.min(...validTimes);
 }
 
 // Determine the mastery level of a vocabulary word
@@ -388,6 +413,8 @@ function loadWord() {
 
     answerInput.value = "";
     result.textContent = "";
+
+    submitted = false;
 
     currentStartTime = Date.now();
 
@@ -471,53 +498,292 @@ function saveProgress() {
     );
 }
 
+// Export progress as a JSON file
+function exportProgress() {
+
+    const backup = {
+        version: 1,
+        createdAt: new Date().toISOString(),
+
+        words: words.map(function(word) {
+            return {
+                word: word.word,
+                status: word.status,
+                attempts: word.attempts,
+                correctAnswers: word.correctAnswers
+            };
+        }),
+
+        answerTimes: answerTimes,
+        streak: streak
+    };
+
+    const backupFile = new Blob(
+        [JSON.stringify(backup, null, 2)],
+        { type: "application/json" }
+    );
+
+    const downloadURL =
+        URL.createObjectURL(backupFile);
+
+    const downloadLink =
+        document.createElement("a");
+
+    downloadLink.href = downloadURL;
+    downloadLink.download = "sat-vocab-progress.json";
+
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+
+    setTimeout(function() {
+        URL.revokeObjectURL(downloadURL);
+    }, 1000);
+
+    backupMessage.textContent =
+        "Progress exported successfully!";
+}
+
+// Import progress from a JSON backup
+async function importProgress(file) {
+
+    try {
+
+        if (file.size > 5 * 1024 * 1024) {
+            throw new Error("Backup file is too large.");
+        }
+
+        const fileText = await file.text();
+        const backup = JSON.parse(fileText);
+
+        // Validate backup structure
+        if (
+            backup.version !== 1 ||
+            !Array.isArray(backup.words) ||
+            !Array.isArray(backup.answerTimes) ||
+            !Number.isSafeInteger(backup.streak) ||
+            backup.streak < 0
+        ) {
+            throw new Error("Invalid backup format.");
+        }
+
+        const validStatuses = [
+            "notAttempted",
+            "learning",
+            "correct"
+        ];
+
+        // Validate individual word records
+        for (const word of backup.words) {
+
+            if (
+                typeof word.word !== "string" ||
+                !validStatuses.includes(word.status) ||
+                !Number.isSafeInteger(word.attempts) ||
+                !Number.isSafeInteger(word.correctAnswers) ||
+                word.attempts < 0 ||
+                word.correctAnswers < 0 ||
+                word.correctAnswers > word.attempts
+            ) {
+                throw new Error("Invalid word data.");
+            }
+        }
+
+        // Validate answer times
+        if (
+            !backup.answerTimes.every(
+                time =>
+                    typeof time === "number" &&
+                    Number.isFinite(time) &&
+                    time >= 0
+            )
+        ) {
+            throw new Error("Invalid answer-time data.");
+        }
+
+        // Match backup words with the current vocabulary
+        const backupWords = new Map();
+
+        for (const word of backup.words) {
+
+            if (backupWords.has(word.word)) {
+                throw new Error("Duplicate word in backup.");
+            }
+
+            backupWords.set(word.word, word);
+        }
+
+        const matchingWords = words.filter(
+            word => backupWords.has(word.word)
+        );
+
+        if (matchingWords.length === 0) {
+            throw new Error(
+                "No matching vocabulary words found."
+            );
+        }
+
+        // Ask before replacing existing progress
+        const confirmed = confirm(
+            "Importing this backup will replace your current progress. Continue?"
+        );
+
+        if (!confirmed) {
+            backupMessage.textContent =
+                "Import cancelled.";
+            return;
+        }
+
+        // Stop the current timer
+        clearInterval(timerInterval);
+
+        // Restore progress
+        for (const word of words) {
+
+            const savedWord =
+                backupWords.get(word.word);
+
+            if (savedWord) {
+
+                word.status = savedWord.status;
+                word.attempts = savedWord.attempts;
+                word.correctAnswers =
+                    savedWord.correctAnswers;
+
+            } else {
+
+                // Keep newly added vocabulary words untouched
+                word.status = "notAttempted";
+                word.attempts = 0;
+                word.correctAnswers = 0;
+            }
+        }
+
+        answerTimes = [...backup.answerTimes];
+        streak = backup.streak;
+
+        streakDisplay.textContent = streak;
+
+        // Save and refresh the application
+        saveProgress();
+        updateScoreDisplay();
+
+        submitted = false;
+        loadWord();
+
+        backupMessage.textContent =
+            "Progress imported successfully!";
+
+    } catch (error) {
+
+        backupMessage.textContent =
+            "Import failed: " + error.message;
+    }
+}
+
 // Load saved progress from local storage
 function loadProgress() {
 
-    const savedWords =
-        localStorage.getItem("satWords")
-
-    if (!savedWords) {
-        return;
-    }
-
-    const parsedWords =
-        JSON.parse(savedWords);
-
-    for (let currentWord of words) {
+    try {
 
         const savedWords =
-            parsedWords.find(
-                word =>
-                    word.word === currentWord.word
-            );
-        
+            localStorage.getItem("satWords");
+
         if (savedWords) {
 
-            currentWord.status =
-                savedWords.status;
-            
-            currentWord.attempts =
-                savedWords.attempts;
-            
-            currentWord.correctAnswers =
-                savedWords.correctAnswers;
+            const parsedWords = JSON.parse(savedWords);
+
+            if (Array.isArray(parsedWords)) {
+
+                for (let currentWord of words) {
+
+                    const savedWord = parsedWords.find(
+                        word =>
+                            word.word === currentWord.word
+                    );
+
+                    if (!savedWord) {
+                        continue;
+                    }
+
+                    if (typeof savedWord !== "object") {
+                        continue;
+                    }
+
+                    const validStatuses = [
+                        "notAttempted",
+                        "learning",
+                        "correct"
+                    ];
+
+                    const validAttempts =
+                        Number.isSafeInteger(savedWord.attempts) &&
+                        savedWord.attempts >= 0;
+
+                    const validCorrectAnswers =
+                        Number.isSafeInteger(savedWord.correctAnswers) &&
+                        savedWord.correctAnswers >= 0 &&
+                        savedWord.correctAnswers <= savedWord.attempts;
+
+                    if (
+                        validStatuses.includes(savedWord.status) &&
+                        validAttempts &&
+                        validCorrectAnswers
+                    ) {
+
+                        currentWord.status = savedWord.status;
+                        currentWord.attempts = savedWord.attempts;
+                        currentWord.correctAnswers =
+                            savedWord.correctAnswers;
+                    }
+                }
+            }
         }
-    }
 
-    const savedTimes =
-        localStorage.getItem("answerTimes");
-    
-    if (savedTimes) {
-        answerTimes =
-            JSON.parse(savedTimes);
-    }
+        // Restore answer times independently
+        const savedTimes =
+            localStorage.getItem("answerTimes");
 
-    const savedStreak =
-        localStorage.getItem("streak");
-    
-    if (savedStreak) {
-        streak = JSON.parse(savedStreak);
+        if (savedTimes) {
+
+            const parsedTimes = JSON.parse(savedTimes);
+
+            if (Array.isArray(parsedTimes)) {
+
+                answerTimes = parsedTimes.filter(
+                    time =>
+                        typeof time === "number" &&
+                        Number.isFinite(time) &&
+                        time >= 0
+                );
+            }
+        }
+
+        // Restore streak independently
+        const savedStreak =
+            localStorage.getItem("streak");
+
+        if (savedStreak !== null) {
+
+            const parsedStreak = JSON.parse(savedStreak);
+
+            if (
+                Number.isSafeInteger(parsedStreak) &&
+                parsedStreak >= 0
+            ) {
+                streak = parsedStreak;
+            }
+        }
+
+        streakDisplay.textContent = streak;
+
+    } catch (error) {
+
+        console.error("Could not load saved progress:", error);
+
+        answerTimes = [];
+        streak = 0;
+
         streakDisplay.textContent = streak;
     }
 }
@@ -752,6 +1018,32 @@ instructionsModal.addEventListener("click", function(event) {
     if (event.target === instructionsModal) {
         instructionsModal.style.display = "none";
     }
+});
+
+// Export progress button
+exportButton.addEventListener("click", function() {
+    exportProgress();
+});
+
+// Open the file selector
+importButton.addEventListener("click", function() {
+    importFile.click();
+});
+
+// Import selected backup
+importFile.addEventListener("change", function() {
+
+    const file = importFile.files[0];
+
+    if (file) {
+
+        clearInterval(timerInterval);
+
+        importProgress(file);
+    }
+
+    // Allow selecting the same file again
+    importFile.value = "";
 });
 
 // Initialize the SAT vocabulary trainer
